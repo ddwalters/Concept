@@ -5,6 +5,4 @@
     Rare,
     Epic,
     Legendary,
-    Mystical,
-    Fable
 }
