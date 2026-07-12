@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 public class ConceptApiClient
@@ -8,6 +9,13 @@ public class ConceptApiClient
     {
         _connection = connection;
     }
+
+    public Task<List<ConceptDTO>> GetAll() =>
+        _connection.GetAsync<List<ConceptDTO>>("/concepts");
+
+    // This is a pretty custom. On the server it removes money and gets random heros.
+    public Task<List<ConceptDTO>> GachaRoll() =>
+    _connection.GetAsync<List<ConceptDTO>>("/concepts");
 
     public Task<ConceptDTO> Get(int id) =>
         _connection.GetAsync<ConceptDTO>($"/concepts/{id}");

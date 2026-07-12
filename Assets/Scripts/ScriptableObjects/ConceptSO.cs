@@ -1,8 +1,9 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "Concept", menuName = "CharacterSO/Concept")]
 public class ConceptSO : ScriptableObject
 {
-    [SerializeField] Image Portait;
+    public int Id;
+
+    [SerializeField] public Sprite Sprite;
 }

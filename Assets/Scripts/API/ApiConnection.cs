@@ -6,11 +6,10 @@ using UnityEngine.Networking;
 
 public class ApiConnection
 {
-    private readonly string _baseUrl = "https://capi.hiileike.com/api"; // TODO: @DW I think we'll need to handle this url differently later? This might be fine
+    private readonly string _baseUrl = "https://capi.hiileike.com/api";
 
-    public ApiConnection(string baseUrl)
+    public ApiConnection()
     {
-        _baseUrl = baseUrl;
     }
 
     public Task<T> GetAsync<T>(string path)
