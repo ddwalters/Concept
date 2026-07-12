@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "579618925381",
+    "project_id": "concept-502214",
+    "storage_bucket": "concept-502214.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:579618925381:android:0caef65fd8471aa2e02c2c",
+        "android_client_info": {
+          "package_name": "com.hiileike.concept"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "579618925381-5msh3mqec6qs73tcbvhbqlujtkva84uc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzbv5weuYGXNaIfxFKjjLZ66-VnA3t3x4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "579618925381-5msh3mqec6qs73tcbvhbqlujtkva84uc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
