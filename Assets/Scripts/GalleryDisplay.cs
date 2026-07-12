@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class GalleryDisplay : MonoBehaviour
@@ -8,28 +7,28 @@ public class GalleryDisplay : MonoBehaviour
     [SerializeField] GalleryItemView itemPrefab;
     [SerializeField] ConceptDatabaseSO conceptDatabase;
 
-    ConceptApiClient _client;
+    ConceptOwnershipApiClient _client;
 
     async void Start()
     {
-        _client = new ConceptApiClient(new ApiConnection());
-        var concepts = await _client.GetAll();
-        Populate(concepts);
+        _client = new ConceptOwnershipApiClient(new ApiConnection());
+        var owned = await _client.GetAll();
+        Populate(owned);
     }
 
-    void Populate(List<ConceptDTO> concepts)
+    void Populate(List<ConceptOwnershipDTO> owned)
     {
         foreach (Transform child in gridContent)
             Destroy(child.gameObject);
 
-        if (concepts == null)
+        if (owned == null)
             return;
 
-        foreach (var concept in concepts)
+        foreach (var ownership in owned)
         {
-            var definition = conceptDatabase.GetById(concept.Id);
+            var definition = conceptDatabase.GetById(ownership.ConceptId);
             var item = Instantiate(itemPrefab, gridContent);
-            item.Bind(concept, definition);
+            item.Bind(ownership, definition);
         }
     }
 }

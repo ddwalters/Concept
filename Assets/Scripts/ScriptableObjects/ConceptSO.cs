@@ -5,5 +5,7 @@ public class ConceptSO : ScriptableObject
 {
     public int Id;
 
+    public string Name;
+
     [SerializeField] public Sprite Sprite;
 }

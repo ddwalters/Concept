@@ -7,23 +7,23 @@ public class Shop : MonoBehaviour
     [SerializeField] GalleryItemView itemPrefab;
     [SerializeField] ConceptDatabaseSO definition;
 
-    ConceptApiClient _client;
+    ConceptOwnershipApiClient _client;
 
     void Start()
     {
-        _client = new ConceptApiClient(new ApiConnection());
+        _client = new ConceptOwnershipApiClient(new ApiConnection());
     }
 
     public async void GachaRoll()
     {
         if (true) // TODO: @DW if player has the money! Checks should be on anther function, so we can check and disable button prior to push
         {
-            var obtainedConcepts = await _client.GachaRoll();
+            var obtainedConcepts = await _client.GachaPull();
             Populate(obtainedConcepts);
         }
     }
 
-    void Populate(List<ConceptDTO> concepts)
+    void Populate(List<GachaPullResultItemDTO> concepts)
     {
         foreach (Transform child in gridContent)
             Destroy(child.gameObject);
@@ -34,7 +34,7 @@ public class Shop : MonoBehaviour
         foreach (var concept in concepts)
         {
             var item = Instantiate(itemPrefab, gridContent);
-            item.Bind(concept, definition.GetById(concept.Id));
+            item.Bind(concept, definition.GetById(concept.ConceptId));
         }
     }
 }

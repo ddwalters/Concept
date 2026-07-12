@@ -55,7 +55,7 @@ public class ApiConnection
             }
 
             if (request.result != UnityWebRequest.Result.Success)
-                Debug.LogError($"API Error [{request.method} {request.url}]: {request.error}");
+                Debug.LogWarning($"API call failed [{request.method} {request.url}]: {request.error}");
         }
     }
 
@@ -72,7 +72,7 @@ public class ApiConnection
 
             if (request.result != UnityWebRequest.Result.Success)
             {
-                Debug.LogError($"API Error [{request.method} {request.url}]: {request.error}");
+                Debug.LogWarning($"API call failed [{request.method} {request.url}]: {request.error}");
                 return default;
             }
 
