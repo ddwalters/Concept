@@ -14,7 +14,15 @@
       },
       "oauth_client": [
         {
-          "client_id": "579618925381-5msh3mqec6qs73tcbvhbqlujtkva84uc.apps.googleusercontent.com",
+          "client_id": "579618925381-nlukdfosa46ghg8tj8u4mtud9aqav1dh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hiileike.concept",
+            "certificate_hash": "c170a1a8abca0fa48c7aca6837c6143fd2741582"
+          }
+        },
+        {
+          "client_id": "579618925381-vsdbe294a08h3d02oj2ik3gcv862ke3q.apps.googleusercontent.com",
           "client_type": 3
         }
       ],

@@ -7,14 +7,21 @@ using UnityEngine.Networking;
 public class ApiConnection
 {
     private readonly string _baseUrl = "https://capi.hiileike.com/api";
+    private readonly string _bearerTokenOverride;
 
     public ApiConnection()
     {
     }
 
+    public ApiConnection(string bearerToken)
+    {
+        _bearerTokenOverride = bearerToken;
+    }
+
     public Task<T> GetAsync<T>(string path)
     {
         UnityWebRequest request = UnityWebRequest.Get(_baseUrl + path);
+        ApplyAuthHeader(request);
         return SendAsync<T>(request);
     }
 
@@ -27,7 +34,16 @@ public class ApiConnection
     public Task DeleteAsync(string path)
     {
         UnityWebRequest request = UnityWebRequest.Delete(_baseUrl + path);
+        ApplyAuthHeader(request);
         return SendAsync(request);
+    }
+
+    private void ApplyAuthHeader(UnityWebRequest request)
+    {
+        // Resolved per request so connections created before login still pick up the JWT.
+        string token = _bearerTokenOverride ?? UserSession.Token;
+        if (!string.IsNullOrEmpty(token))
+            request.SetRequestHeader("Authorization", "Bearer " + token);
     }
 
     private UnityWebRequest BuildJsonRequest(string path, string method, object body)
@@ -39,6 +55,7 @@ public class ApiConnection
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();
         request.SetRequestHeader("Content-Type", "application/json");
+        ApplyAuthHeader(request);
 
         return request;
     }
