@@ -12,6 +12,8 @@ public class FirebaseAuthService
 
     public async Task<bool> InitializeAsync()
     {
+        FirebaseApp.LogLevel = LogLevel.Error;
+
         DependencyStatus status = await FirebaseApp.CheckAndFixDependenciesAsync();
         if (status != DependencyStatus.Available)
         {

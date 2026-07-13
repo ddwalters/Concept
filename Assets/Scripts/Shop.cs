@@ -16,8 +16,8 @@ public class Shop : MonoBehaviour
 
     public async void GachaRoll()
     {
-        if (true) // TODO: @DW if player has the money! Checks should be on anther function, so we can check and disable button prior to push
-        {
+        // TOD: @DW Open more API endpoints for getting user data, such as currency, gems, etc.  We should have them be seperate, then when we need to call more at once we make a seperate endpoint that calls it all.
+        if (true)        {
             var obtainedConcepts = await _client.GachaPull();
             Populate(obtainedConcepts);
         }
